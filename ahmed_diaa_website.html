@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed Diaa — QHSSE Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --teal: #0ABFBC;
+  --teal-dim: #07888685;
+  --teal-glow: #0ABFBC33;
+  --gold: #C9A96E;
+  --bg: #080C10;
+  --bg2: #0D1117;
+  --bg3: #111820;
+  --surface: #131B24;
+  --border: #1E2D3D;
+  --text: #E8EDF2;
+  --text-muted: #7A90A4;
+  --text-dim: #4A6070;
+  --white: #ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* Custom cursor */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--teal);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.1s,opacity 0.2s;
+  mix-blend-mode:screen;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid var(--teal);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.25s cubic-bezier(.25,.46,.45,.94),width 0.3s,height 0.3s,opacity 0.3s;
+  opacity:0.5;
+}
+
+/* Noise overlay */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.4;
+}
+
+/* ───── NAV ───── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 4rem;
+  background:linear-gradient(180deg,rgba(8,12,16,0.95) 0%,transparent 100%);
+  backdrop-filter:blur(2px);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s,background 0.3s;
+}
+nav.scrolled{
+  border-color:var(--border);
+  background:rgba(8,12,16,0.97);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;
+  color:var(--white);letter-spacing:0.05em;
+}
+.nav-logo span{color:var(--teal);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:0.8rem;font-weight:500;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--text-muted);
+  text-decoration:none;transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--teal);
+  transform:scaleX(0);transition:transform 0.3s;
+  transform-origin:left;
+}
+.nav-links a:hover{color:var(--teal);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  padding:0.55rem 1.4rem;
+  border:1px solid var(--teal);
+  color:var(--teal);font-size:0.78rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:background 0.25s,color 0.25s;
+}
+.nav-cta:hover{background:var(--teal);color:var(--bg);}
+
+/* ───── HERO ───── */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:0 4rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 40%, #0ABFBC12 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 20% 80%, #C9A96E08 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:0.3;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:700px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  margin-bottom:1.5rem;
+  font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--teal);font-weight:500;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero-eyebrow::before{
+  content:'';width:30px;height:1px;background:var(--teal);
+}
+h1.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,8vw,7rem);
+  font-weight:300;line-height:0.95;
+  letter-spacing:-0.02em;
+  color:var(--white);
+  opacity:0;animation:fadeUp 0.9s 0.35s forwards;
+  margin-bottom:1.2rem;
+}
+h1.hero-name em{
+  font-style:normal;color:var(--teal);
+  font-weight:600;
+}
+.hero-title{
+  font-size:1.05rem;font-weight:300;
+  color:var(--text-muted);letter-spacing:0.08em;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.9s 0.5s forwards;
+}
+.hero-desc{
+  font-size:1rem;line-height:1.75;
+  color:var(--text-muted);max-width:520px;
+  margin-bottom:3rem;
+  opacity:0;animation:fadeUp 0.9s 0.65s forwards;
+}
+.hero-desc strong{color:var(--text);}
+.hero-actions{
+  display:flex;gap:1.2rem;align-items:center;
+  opacity:0;animation:fadeUp 0.9s 0.8s forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;
+  background:var(--teal);color:var(--bg);
+  font-size:0.82rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;text-decoration:none;
+  border-radius:2px;transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 30px var(--teal-glow);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px var(--teal-dim);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;
+  border:1px solid var(--border);color:var(--text);
+  font-size:0.82rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;text-decoration:none;
+  border-radius:2px;transition:border-color 0.2s,color 0.2s;
+}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+
+/* Hero stats */
+.hero-stats{
+  position:absolute;right:4rem;bottom:4rem;z-index:2;
+  display:flex;flex-direction:column;gap:2rem;
+  opacity:0;animation:fadeIn 1s 1s forwards;
+}
+.stat-item{text-align:right;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:600;
+  color:var(--white);line-height:1;
+}
+.stat-num span{color:var(--teal);}
+.stat-label{
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--text-dim);margin-top:0.25rem;
+}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--text-dim);
+  opacity:0;animation:fadeIn 1s 1.4s forwards;
+}
+.scroll-line{
+  width:1px;height:40px;background:linear-gradient(var(--teal),transparent);
+  animation:scrollLine 2s infinite;
+}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ───── SECTIONS SHARED ───── */
+section{padding:6rem 4rem;position:relative;}
+.section-label{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--teal);font-weight:500;margin-bottom:1rem;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--teal);}
+h2.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;line-height:1.1;
+  color:var(--white);margin-bottom:1rem;
+}
+h2.section-title em{font-style:normal;color:var(--teal);}
+
+/* ───── ABOUT ───── */
+#about{background:var(--bg2);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:start;margin-top:4rem;
+}
+.about-text p{
+  font-size:1rem;line-height:1.9;color:var(--text-muted);
+  margin-bottom:1.5rem;
+}
+.about-text p strong{color:var(--text);}
+.about-badges{
+  display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:2rem;
+}
+.badge{
+  padding:0.4rem 1rem;
+  border:1px solid var(--border);
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-muted);border-radius:2px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.badge:hover{border-color:var(--teal);color:var(--teal);}
+.about-highlights{display:flex;flex-direction:column;gap:2rem;}
+.highlight-card{
+  padding:1.8rem 2rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--teal);
+  border-radius:4px;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.highlight-card:hover{transform:translateX(6px);box-shadow:-6px 0 30px var(--teal-glow);}
+.highlight-card h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;color:var(--white);margin-bottom:0.5rem;
+}
+.highlight-card p{font-size:0.88rem;color:var(--text-muted);line-height:1.7;}
+
+/* ───── EXPERIENCE ───── */
+#experience{background:var(--bg);}
+.timeline{margin-top:4rem;position:relative;}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(var(--teal),var(--border),transparent);
+}
+.timeline-item{
+  padding:0 0 4rem 3rem;
+  position:relative;
+  opacity:0;transform:translateX(-20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+.timeline-dot{
+  position:absolute;left:-5px;top:6px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 16px var(--teal);
+}
+.timeline-meta{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:0.6rem;
+}
+.timeline-date{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--teal);font-family:'DM Mono',monospace;
+}
+.timeline-company{
+  font-size:0.72rem;letter-spacing:0.1em;
+  color:var(--text-dim);
+}
+.timeline-role{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:600;
+  color:var(--white);margin-bottom:0.4rem;
+}
+.timeline-loc{
+  font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem;
+}
+.timeline-desc{
+  font-size:0.9rem;line-height:1.8;color:var(--text-muted);
+  max-width:680px;
+}
+.timeline-tags{
+  display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem;
+}
+.tag{
+  padding:0.25rem 0.75rem;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-dim);border-radius:2px;
+}
+
+/* ───── SKILLS ───── */
+#skills{background:var(--bg2);}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;margin-top:4rem;
+}
+.skill-card{
+  padding:2rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.5s,transform 0.5s,border-color 0.25s,box-shadow 0.25s;
+}
+.skill-card.visible{opacity:1;transform:translateY(0);}
+.skill-card:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 12px 40px var(--teal-glow);}
+.skill-icon{font-size:1.8rem;margin-bottom:1rem;}
+.skill-card h4{
+  font-size:0.85rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--text);margin-bottom:0.75rem;
+}
+.skill-list{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+}
+.skill-tag{
+  font-size:0.7rem;padding:0.2rem 0.6rem;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text-muted);border-radius:2px;
+}
+
+/* ───── ACHIEVEMENTS ───── */
+#achievements{background:var(--bg);}
+.achieve-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:2rem;margin-top:4rem;
+}
+.achieve-card{
+  padding:2.5rem;
+  border:1px solid var(--border);border-radius:4px;
+  position:relative;overflow:hidden;
+  background:var(--surface);
+  transition:border-color 0.3s,box-shadow 0.3s;
+  opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s,border-color 0.3s,box-shadow 0.3s;
+}
+.achieve-card.visible{opacity:1;transform:translateY(0);}
+.achieve-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),transparent);
+}
+.achieve-card:hover{border-color:var(--teal);box-shadow:0 8px 40px var(--teal-glow);}
+.achieve-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:700;
+  color:var(--teal);line-height:1;margin-bottom:0.5rem;
+  opacity:0.8;
+}
+.achieve-card h4{
+  font-size:0.9rem;font-weight:600;color:var(--text);
+  margin-bottom:0.75rem;letter-spacing:0.05em;
+}
+.achieve-card p{font-size:0.85rem;color:var(--text-muted);line-height:1.7;}
+
+/* ───── CERTIFICATIONS ───── */
+#certifications{background:var(--bg2);}
+.cert-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:1.2rem;margin-top:4rem;
+}
+.cert-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.2rem 1.5rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.2s;
+  opacity:0;transform:translateX(-15px);transition:opacity 0.5s,transform 0.5s,border-color 0.2s;
+}
+.cert-item.visible{opacity:1;transform:translateX(0);}
+.cert-item:hover{border-color:var(--teal);}
+.cert-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;
+}
+.cert-name{font-size:0.85rem;color:var(--text);font-weight:500;}
+.cert-year{font-size:0.72rem;color:var(--text-dim);margin-top:0.1rem;}
+
+/* ───── PROJECTS ───── */
+#projects{background:var(--bg);}
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:2rem;margin-top:4rem;
+}
+.project-card{
+  padding:2rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.5s,transform 0.5s,border-color 0.25s,box-shadow 0.25s;
+}
+.project-card.visible{opacity:1;transform:translateY(0);}
+.project-card:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 12px 40px var(--teal-glow);}
+.project-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:1rem;
+}
+.project-icon{font-size:2rem;}
+.project-sector{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--teal);padding:0.25rem 0.7rem;
+  border:1px solid var(--teal-dim);border-radius:2px;
+}
+.project-card h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--white);margin-bottom:0.5rem;
+}
+.project-card p{font-size:0.85rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;}
+.project-client{font-size:0.75rem;color:var(--text-dim);}
+.project-client strong{color:var(--text-muted);}
+
+/* ───── CONTACT ───── */
+#contact{
+  background:var(--bg);
+  text-align:center;
+}
+.contact-inner{max-width:640px;margin:0 auto;}
+.contact-inner .section-label{justify-content:center;}
+.contact-inner .section-label::before{display:none;}
+.contact-inner p{
+  font-size:1rem;color:var(--text-muted);line-height:1.8;
+  margin:1.5rem 0 3rem;
+}
+.contact-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;margin-bottom:3rem;
+}
+.contact-card{
+  padding:1.5rem 1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.2s,transform 0.2s;
+  text-decoration:none;
+}
+.contact-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+.contact-card .c-icon{font-size:1.5rem;margin-bottom:0.6rem;}
+.contact-card .c-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.3rem;}
+.contact-card .c-val{font-size:0.8rem;color:var(--text);font-weight:500;}
+.availability{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.6rem 1.4rem;
+  border:1px solid var(--border);border-radius:100px;
+  font-size:0.78rem;color:var(--text-muted);margin-top:2rem;
+}
+.avail-dot{
+  width:7px;height:7px;border-radius:50%;background:#22C55E;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #22C55E55;}50%{box-shadow:0 0 0 6px transparent;}}
+
+/* ───── FOOTER ───── */
+footer{
+  padding:2rem 4rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg2);
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:600;color:var(--text-muted);
+}
+.footer-logo span{color:var(--teal);}
+footer p{font-size:0.75rem;color:var(--text-dim);}
+
+/* ───── ANIMATIONS ───── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ───── SCROLLBAR ───── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--teal);}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  #hero{padding:0 1.5rem;}
+  .hero-stats{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .contact-cards{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Ahmed<span>.</span>Diaa</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">QHSSE Senior Manager &amp; Director</div>
+    <h1 class="hero-name">Ahmed<br/><em>Diaa</em></h1>
+    <p class="hero-title">Safety Leader · Risk Expert · ESG Strategist</p>
+    <p class="hero-desc">
+      Over <strong>12 years of international experience</strong> delivering zero-harm safety cultures across Oil &amp; Gas, Facility Management, Construction, and Electrical T&amp;D — from Cairo to Kurdistan.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get In Touch ↗</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Lost Time Injuries</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">350<span>K</span></div>
+      <div class="stat-label">Manhours / Month</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">The Man Behind<br/>the <em>Zero Harm</em> Record</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a <strong>QHSSE Senior Manager and Director</strong> with over twelve years of proven leadership across high-risk international environments. Based in Cairo, Egypt, I have guided HSE operations on five continents — delivering measurable safety transformation wherever I work.</p>
+      <p>My philosophy is simple: <strong>safety is not compliance, it is culture.</strong> I build systems, train people, and develop the mindset that eliminates incidents before they occur — reflected in my <strong>12-year zero LTI record</strong> averaging 350,000 manhours per month.</p>
+      <p>I hold a degree in <strong>Electrical Engineering</strong> from the Arab Academy for Science, Technology &amp; Maritime Transport, and I combine technical depth with strategic HSE leadership — including Power BI analytics, ISO management systems, and ESG reporting.</p>
+      <div class="about-badges">
+        <span class="badge">ISO 45001</span>
+        <span class="badge">ISO 14001</span>
+        <span class="badge">ISO 9001</span>
+        <span class="badge">NEBOSH IGC</span>
+        <span class="badge">ASSP Member</span>
+        <span class="badge">Power BI</span>
+        <span class="badge">GHG &amp; ESG</span>
+        <span class="badge">OSHA</span>
+      </div>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <h4>🛡️ Zero Harm Champion</h4>
+        <p>12 consecutive years without a single Lost Time Injury — across Oil &amp; Gas drilling operations, construction sites, and large-scale facility management environments.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🌍 International Leader</h4>
+        <p>Delivered HSE leadership across Egypt, Iraq (Kurdistan), Saudi Arabia, Kenya, and Tanzania — managing diverse teams, multinational contractors, and complex regulatory landscapes.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>📊 Digital HSE Pioneer</h4>
+        <p>Designed and deployed enterprise Power BI dashboards that transformed raw safety data into boardroom-ready KPI presentations — a rare capability in the QHSSE field.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🌱 ESG &amp; Sustainability</h4>
+        <p>Led GHG monitoring, CO₂ reduction initiatives, energy consumption programs, and green building practices — aligning operations with global sustainability frameworks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Professional <em>Journey</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Feb 2022 — Present</span>
+        <span class="timeline-company">EMAAR MISR</span>
+      </div>
+      <div class="timeline-role">HSE Manager</div>
+      <div class="timeline-loc">📍 Cairo, Egypt · Mivida &amp; Uptown Cairo</div>
+      <p class="timeline-desc">Lead, develop, and implement health, safety, environmental, and sustainability strategies for two of Egypt's largest mixed-use communities. Provide HSE strategic guidance to senior management, integrate human factors into design engineering, and oversee total facility management HSE compliance across multiple contractors including Kharafi National, Hassan Allam, El-Sewedy, and EFS.</p>
+      <div class="timeline-tags">
+        <span class="tag">Facility Management</span><span class="tag">Strategic HSE</span><span class="tag">Power BI</span><span class="tag">ESG</span><span class="tag">Contractor Management</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Jan 2023 — Present</span>
+        <span class="timeline-company">BRO PETROLEUM SERVICES</span>
+      </div>
+      <div class="timeline-role">QHSE Manager (Consultant)</div>
+      <div class="timeline-loc">📍 Cairo, Egypt · Mansoura &amp; WASCO Delta Fields</div>
+      <p class="timeline-desc">Implemented a comprehensive QHSE Management System including drilling manuals, procurement procedures, and integrated best-practice documentation. Manage EGPTCO cooperative drilling rigs, provide trusted advisory to senior management, and maintain full ISO compliance across all operational standards.</p>
+      <div class="timeline-tags">
+        <span class="tag">Oil &amp; Gas</span><span class="tag">Drilling Operations</span><span class="tag">ISO Systems</span><span class="tag">QHSE Planning</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Dec 2020 — Feb 2022</span>
+        <span class="timeline-company">GIZA SYSTEMS</span>
+      </div>
+      <div class="timeline-role">Senior HSE Specialist</div>
+      <div class="timeline-loc">📍 Cairo, Egypt · Saudi Arabia · Kenya · Tanzania</div>
+      <p class="timeline-desc">Prepared and implemented HSE strategies across corporation and subsidiaries. Provided technical HSE support for T&amp;D projects in 4 countries. Led safety for a 36MW solar energy farm at Sukari Gold Mine, Fire Alarm systems at Mohamed Nageib Military Base, and multiple electricity upgrade substations including cross-border projects in Tanzania.</p>
+      <div class="timeline-tags">
+        <span class="tag">Electrical T&amp;D</span><span class="tag">Solar Energy</span><span class="tag">Multi-Country</span><span class="tag">High-Risk Ops</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Apr 2016 — Dec 2020</span>
+        <span class="timeline-company">SAKSON DRILLING &amp; OIL SERVICES DMCC</span>
+      </div>
+      <div class="timeline-role">QHSE Region Supervisor</div>
+      <div class="timeline-loc">📍 Erbil, Kurdistan Region, Iraq</div>
+      <p class="timeline-desc">Reduced TRIR across the Kurdistan Region through targeted behavioral action plans. Provided safety leadership for TTOPCO, GENEL Energy, and ADDAX Petroleum onshore drilling operations. Led incident investigations, root cause analyses, and compliance audits across ISO 45001 / 9001 / 14001 standards. Supported HSE expertise for major tenders and contracts.</p>
+      <div class="timeline-tags">
+        <span class="tag">Onshore Drilling</span><span class="tag">TRIR Reduction</span><span class="tag">Root Cause Analysis</span><span class="tag">Kurdistan Region</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Apr 2014 — Jan 2016</span>
+        <span class="timeline-company">SAKSON DRILLING &amp; OIL SERVICES DMCC</span>
+      </div>
+      <div class="timeline-role">Site HSE Advisor</div>
+      <div class="timeline-loc">📍 Erbil, Kurdistan Region, Iraq</div>
+      <p class="timeline-desc">Coordinated emergency response procedures (Fire, H2S, Medevac, Kick-off, BOP). Identified workplace hazards, implemented control measures, and conducted HSE training for management, supervisors, and workers on international safety legislation and best practices.</p>
+      <div class="timeline-tags">
+        <span class="tag">Emergency Response</span><span class="tag">H2S Safety</span><span class="tag">HSE Training</span><span class="tag">Hazard Control</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Core <em>Competencies</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <h4>HSE Management Systems</h4>
+      <div class="skill-list">
+        <span class="skill-tag">ISO 45001</span><span class="skill-tag">ISO 14001</span><span class="skill-tag">ISO 9001</span><span class="skill-tag">OHSAS 18001</span><span class="skill-tag">EHSMS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚠️</div>
+      <h4>Risk & Hazard Management</h4>
+      <div class="skill-list">
+        <span class="skill-tag">JSA / JHA</span><span class="skill-tag">HAZID</span><span class="skill-tag">HAZOP</span><span class="skill-tag">LOTO</span><span class="skill-tag">Arc Flash</span><span class="skill-tag">Confined Space</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h4>Data & Analytics</h4>
+      <div class="skill-list">
+        <span class="skill-tag">Power BI</span><span class="skill-tag">KPI Dashboards</span><span class="skill-tag">TRIR Analysis</span><span class="skill-tag">Safety Data</span><span class="skill-tag">eRCA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌱</div>
+      <h4>Sustainability & ESG</h4>
+      <div class="skill-list">
+        <span class="skill-tag">GHG Reporting</span><span class="skill-tag">ESG</span><span class="skill-tag">CO₂ Initiatives</span><span class="skill-tag">Energy Mgmt</span><span class="skill-tag">Green Building</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">👥</div>
+      <h4>Leadership & Training</h4>
+      <div class="skill-list">
+        <span class="skill-tag">Team Leadership</span><span class="skill-tag">Training Needs Analysis</span><span class="skill-tag">Safety Culture</span><span class="skill-tag">Contractor Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔥</div>
+      <h4>Emergency & Process Safety</h4>
+      <div class="skill-list">
+        <span class="skill-tag">Emergency Preparedness</span><span class="skill-tag">Fire Prevention</span><span class="skill-tag">H2S</span><span class="skill-tag">Medevac</span><span class="skill-tag">Process Safety</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <h4>Auditing & Compliance</h4>
+      <div class="skill-list">
+        <span class="skill-tag">Site Audits</span><span class="skill-tag">Regulatory Compliance</span><span class="skill-tag">Incident Investigation</span><span class="skill-tag">Root Cause Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <h4>Industry Specializations</h4>
+      <div class="skill-list">
+        <span class="skill-tag">Oil &amp; Gas</span><span class="skill-tag">Construction</span><span class="skill-tag">Facility Mgmt</span><span class="skill-tag">Electrical T&amp;D</span><span class="skill-tag">Solar Energy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Impact</div>
+  <h2 class="section-title">Key <em>Achievements</em></h2>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-num">12</div>
+      <h4>Years Zero LTI</h4>
+      <p>Maintained zero Lost Time Injuries across all managed operations — averaging 350,000 manhours per month since April 2014.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">350K</div>
+      <h4>Monthly Manhours Managed</h4>
+      <p>Consistently oversaw safety compliance for a monthly workforce generating over 350,000 manhours across multi-site operations.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">↓</div>
+      <h4>TRIR Reduced Across All Orgs</h4>
+      <p>Enhanced HSE enforcement and decreased Total Recordable Incident Rates across every organization managed — including the Kurdistan Region drilling operations.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">BI</div>
+      <h4>Power BI Safety Dashboards</h4>
+      <p>Designed comprehensive HSE dashboards visualizing KPIs and safety data — presented monthly to senior management since January 2021.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">ASSP</div>
+      <h4>ASSP Professional Member</h4>
+      <p>Active member of the American Society of Safety Professionals since March 2021 — part of a global network of the world's leading HSE practitioners.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">5</div>
+      <h4>Countries of Operation</h4>
+      <p>Delivered HSE leadership in Egypt, Iraq, Saudi Arabia, Kenya, and Tanzania — adapting to diverse regulatory frameworks and work cultures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications &amp; <em>Education</em></h2>
+  <div class="cert-grid">
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">NEBOSH IGC in OH&S</div><div class="cert-year">2019 · Cert No. 00298943</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Functional Safety (SIL)</div><div class="cert-year">2020</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Basics of Explosion Protection</div><div class="cert-year">2020</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">RiskAssess365 Software Certification</div><div class="cert-year">2020</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Root Cause Analysis (eRCA)</div><div class="cert-year">2021</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Advanced Scaffold Inspector</div><div class="cert-year">2015 · OSHA</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Firefighting Certification</div><div class="cert-year">2015 · Egyptian Civil Defense</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">First Aid</div><div class="cert-year">2015 · Egyptian Red Crescent</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Lifting &amp; Slinging Operations</div><div class="cert-year">2017 · GTSC Egypt</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Positive Intervention &amp; Situational Awareness</div><div class="cert-year">2020</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">Global Standards Implementation</div><div class="cert-year">2021</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><div class="cert-name">B.Sc. Electrical Engineering</div><div class="cert-year">2013 · AASTMT, Cairo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Notable <em>Projects</em></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">⚡</div>
+        <div class="project-sector">Solar Energy</div>
+      </div>
+      <h4>Sukari Gold Mine Solar Farm</h4>
+      <p>Led HSE operations for a 36MWp solar energy farm at Sukari Gold Mine, Marsa Alam — one of Egypt's largest renewable energy installations, in partnership with JUWI and Centamin.</p>
+      <div class="project-client"><strong>Client:</strong> Giza Systems (Digital Energy) · JUWI · Centamin · 2021–2022</div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🏙️</div>
+        <div class="project-sector">Facility Management</div>
+      </div>
+      <h4>Mivida &amp; Uptown Cairo</h4>
+      <p>Total facility management HSE oversight for two of Cairo's premier integrated communities — managing 10+ major service contractors across hard and soft FM operations.</p>
+      <div class="project-client"><strong>Client:</strong> EMAAR MISR · 2022–Present</div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🛢️</div>
+        <div class="project-sector">Oil &amp; Gas</div>
+      </div>
+      <h4>TTOPCO &amp; GENEL Energy Drilling</h4>
+      <p>QHSSE Regional Supervisor for onshore oil &amp; gas drilling operations in the Kurdistan Region, Iraq — covering TTOPCO, GENEL Energy, and ADDAX Petroleum campaigns.</p>
+      <div class="project-client"><strong>Client:</strong> Sakson Drilling · TTOPCO · GENEL Energy · 2016–2020</div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">⚙️</div>
+        <div class="project-sector">Electrical T&amp;D</div>
+      </div>
+      <h4>Ministry of Electricity T&amp;D Projects</h4>
+      <p>HSE support for multiple Egypt and Tanzania electricity substation upgrades and distribution control centers, including Al-Basateen, Al-Badary, MZAKWE (Tanzania), and UBUNGO Upgrade Substation.</p>
+      <div class="project-client"><strong>Client:</strong> Giza Systems · Ministry of Electricity, Egypt · 2020–2022</div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🪖</div>
+        <div class="project-sector">Defense &amp; Security</div>
+      </div>
+      <h4>Mohamed Nageib Military Base</h4>
+      <p>HSE oversight for Fire Alarm system installation with Air Samplers in the Data Center at Mohamed Nageib Military Base — Al-Alamein and Wadi El-Natroun.</p>
+      <div class="project-client"><strong>Client:</strong> Giza Systems (Smart Building) · 2021–2022</div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🔬</div>
+        <div class="project-sector">Oil &amp; Gas</div>
+      </div>
+      <h4>AGIBA Gas Treatment System</h4>
+      <p>HSE advisory for the AGIBA Gas Treatment System project at Farras Field, Marsa Matrouh — supporting safe commissioning and operational readiness.</p>
+      <div class="project-client"><strong>Client:</strong> Giza Systems · AGIBA Petroleum · 2020–2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+    <p>Available for senior QHSSE leadership roles globally. Open to QHSSE Manager, Director, or Head of HSE positions across all industries.</p>
+    <div class="contact-cards">
+      <a href="tel:+201111011787" class="contact-card">
+        <div class="c-icon">📱</div>
+        <div class="c-label">Phone</div>
+        <div class="c-val">+20 111 1011 787</div>
+      </a>
+      <a href="mailto:Ahmeddiaa1@live.com" class="contact-card">
+        <div class="c-icon">✉️</div>
+        <div class="c-label">Email</div>
+        <div class="c-val">Ahmeddiaa1@live.com</div>
+      </a>
+      <a href="https://www.linkedin.com/in/Ahmed-Diaa" target="_blank" class="contact-card">
+        <div class="c-icon">💼</div>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-val">Ahmed-Diaa</div>
+      </a>
+    </div>
+    <div class="availability">
+      <div class="avail-dot"></div>
+      Available for new opportunities
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ahmed<span>.</span>Diaa</div>
+  <p>QHSSE Senior Manager · Cairo, Egypt · © 2026</p>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx-5+'px';cursor.style.top=my-5+'px';
+});
+function animRing(){
+  rx+=(mx-rx-18)*0.12;
+  ry+=(my-ry-18)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.opacity='0.8';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.opacity='0.5';});
+});
+
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Stagger children if needed
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.timeline-item,.skill-card,.achieve-card,.cert-item,.project-card').forEach((el,i)=>{
+  el.style.transitionDelay = (i%4)*0.08+'s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
